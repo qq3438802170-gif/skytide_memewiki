@@ -1,0 +1,50 @@
+{
+  "apiVersion": 1,
+  "id": "skytide_memewiki",
+  "name": "梗百科",
+  "version": "1.0.0",
+  "description": "让机器人搜索网络梗含义、出处、使用方式。",
+  "author": "yutan123",
+  "entry": "main.js",
+  "entryFormat": "commonjs",
+  "modules": ["lib/api.js", "lib/format.js"],
+  "permissions": ["network"],
+  "networkOrigins": ["https://cnmeme.wiki"],
+  "requiredCapabilities": ["modules.commonjs"],
+  "tools": [
+    {
+      "name": "lookup_meme",
+      "description": "查询一个网络梗、黑话或缩写的含义、出处和使用方式。用户询问某个梗是什么意思、出自哪里、怎么用，或遇到不熟悉的网络表达时调用。query 只填梗名、别名或关键词，不要填整句问题；返回词条资料和链接。没有找到时如实说明，不要编造含义。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "梗名、别名或关键词，例如：鸡你太美、已取餐、老头"
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "latest_memes",
+      "description": "获取最近更新的网络梗词条。用户问最近有什么新梗、流行语，或想看看最新词条时调用。结果按词库更新时间排序，不代表全网热度，不要把这些说成最热或最流行。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 8,
+            "minimum": 1,
+            "maximum": 10,
+            "description": "返回条数，默认 8，最多 10"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

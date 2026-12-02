@@ -1,0 +1,9 @@
+{
+  "id": "skytide_memewiki",
+  "name": "梗百科",
+  "author": "yutan123",
+  "description": "让机器人搜索网络梗含义、出处、使用方式。",
+  "repository": "https://github.com/qq3438802170-gif/skytide_memewiki",
+  "version": "1.0.0",
+  "changelog": "首次发布：查询网络梗的含义、出处和使用方式，并查看最近更新的词条。"
+}
